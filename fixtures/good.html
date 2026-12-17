@@ -1,0 +1,57 @@
+name: validate-html
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install tidy
+        run: sudo apt-get update && sudo apt-get install -y tidy
+
+      - name: Tidy check — index.html + good fixture
+        run: |
+          set +e
+          tidy -q -e --show-warnings no index.html fixtures/good.html
+          code=$?
+          set -e
+          echo "tidy exit code: $code"
+          if [ "$code" -ge 2 ]; then
+            echo "tidy errors found"
+            exit "$code"
+          fi
+          echo "tidy ok (warnings allowed, errors none)"
+
+      - name: Validator self-test — good fixture must pass
+        run: |
+          python3 validator.py fixtures/good.html > good_out.json
+          cat good_out.json
+          python3 - <<'PY'
+import json
+d = json.load(open("good_out.json"))
+assert d["exit_code"] == 0, d
+assert d["issues"] == [], d
+print("good fixture passed with 0 issues")
+PY
+
+      - name: Validator self-test — bad fixture must fail with >= 4 issues
+        run: |
+          set +e
+          python3 validator.py fixtures/bad.html > bad_out.json
+          code=$?
+          set -e
+          cat bad_out.json
+          python3 - <<'PY'
+import json
+d = json.load(open("bad_out.json"))
+assert d["exit_code"] == 1, d
+issues = d.get("issues", [])
+assert len(issues) >= 4, f"expected >=4 issues, got {len(issues)}: {issues}"
+print(f"bad fixture failed as expected with {len(issues)} issues")
+PY
