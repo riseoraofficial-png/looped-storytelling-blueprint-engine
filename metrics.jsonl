@@ -1,0 +1,9 @@
+python3 validator.py fixtures/good.html
+# must exit 0, issues []
+
+python3 validator.py fixtures/bad.html
+# must exit 1, issues >= 4
+
+python3 validator.py index.html
+# currently expected exit 1: missing header/nav/footer landmarks and required section ids
+# this is normal until T-002–T-005 are completed
