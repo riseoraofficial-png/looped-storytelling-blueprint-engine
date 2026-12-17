@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "repo": "looped-storytelling-blueprint-engine",
+  "phase": "Phase 1 — HTML Foundations",
+  "phase_exit_criteria": [
+    "all 9 required section ids present in order",
+    "validator.py exit 0 on index.html",
+    "CI validate-html green",
+    "exactly one <h1>",
+    "heading order valid (no skips)",
+    "no Phase 2+ artifacts: no <script>, no <style>, no style= attribute",
+    "human sign-off recorded"
+  ],
+  "required_section_ids": [
+    "introduction",
+    "problem",
+    "framework",
+    "architecture",
+    "example-breakdown",
+    "creator-workspace",
+    "ai-assistant",
+    "faq",
+    "footer"
+  ],
+  "sections": {
+    "introduction": {
+      "status": "in_progress",
+      "task_id": "T-002",
+      "risk": "MEDIUM",
+      "validator_exit": null
+    },
+    "problem": {
+      "status": "pending",
+      "task_id": null,
+      "risk": null,
+      "validator_exit": null
+    },
+    "framework": {
+      "status": "pending",
+      "task_id": null,
+      "risk": null,
+      "validator_exit": null
+    },
+    "architecture": {
+      "status": "pending",
+      "task_id": null,
+      "risk": null,
+      "validator_exit": null
+    },
+    "example-breakdown": {
+      "status": "pending",
+      "task_id": null,
+      "risk": null,
+      "validator_exit": null
+    },
+    "creator-workspace": {
+      "status": "pending",
+      "task_id": null,
+      "risk": null,
+      "validator_exit": null
+    },
+    "ai-assistant": {
+      "status": "pending",
+      "task_id": null,
+      "risk": null,
+      "validator_exit": null
+    },
+    "faq": {
+      "status": "pending",
+      "task_id": null,
+      "risk": null,
+      "validator_exit": null
+    },
+    "footer": {
+      "status": "pending",
+      "task_id": null,
+      "risk": null,
+      "validator_exit": null
+    }
+  },
+  "task_budget": {
+    "max_files_touched": 2,
+    "medium_max_diff_lines": 80,
+    "high_max_diff_lines": 200
+  },
+  "current_task": {
+    "id": "T-001",
+    "target": "validator_selftest",
+    "risk": "MEDIUM",
+    "acceptance": [
+      "python3 validator.py fixtures/good.html exits 0 with issues []",
+      "python3 validator.py fixtures/bad.html exits 1 with >= 4 named issues",
+      "CI validate-html green",
+      "no change to index.html",
+      "project_state.json present with schema_version 1"
+    ]
+  },
+  "halt_state": "CLOSED",
+  "next_gate": "human_approval",
+  "last_validator": {
+    "exit_code": null,
+    "issues": ["[UNVERIFIED] validator self-test not yet run"]
+  },
+  "last_error_type": "UNVERIFIED_STATE",
+  "history": []
+}
